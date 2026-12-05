@@ -18,7 +18,6 @@ playwright/.cache/
 # Coverage
 coverage/
 
-# Generated photography adapter and Python caches
-.preview-renderer/
+# Python caches
 __pycache__/
 *.py[cod]

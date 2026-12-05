@@ -1,11 +1,13 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import cmsExports from '../../index';
+import { photographyCMS } from '../photography/photography-cms';
 
 describe('CMS exports map', () => {
 	it('exposes every component the page builder offers', () => {
 		expect(Object.keys(cmsExports).sort()).toEqual(
 			[
+				...Object.keys(photographyCMS),
 				'CallToAction',
 				'Card',
 				'CardGroup',
@@ -15,7 +17,6 @@ describe('CMS exports map', () => {
 				'Hero',
 				'Image',
 				'Navigation',
-				'MemoriesPortfolio',
 				'Outlet',
 				'Region',
 				'RegionAside',
@@ -75,22 +76,10 @@ describe('CMS exports map', () => {
 		expect(cmsExports.RegionFooter.unique).toBe(true);
 	});
 
-	it('preserves the photography CMS content contract and permits Section placement', () => {
-		expect(cmsExports.MemoriesPortfolio.fields?.map((field) => field.prop)).toEqual([
-			'pagePath',
-			'heading',
-			'intro',
-			'heroImage',
-			'heroVideo',
-			'galleryImages',
-			'clientGalleryUrl',
-		]);
-		expect(cmsExports.Section.validChildren).toContain('MemoriesPortfolio');
-		expect(cmsExports.MemoriesPortfolio.noChildren).toBe(true);
-		expect(cmsExports.MemoriesPortfolio.fields?.find((field) => field.prop === 'pagePath')).toMatchObject({
-			field: 'select',
-			options: expect.arrayContaining(['/portraits/boudoir/']),
-		});
+	it('offers photography sections and session cards in their intended containers', () => {
+		expect(cmsExports.Section.validChildren).toContain('PhotographyHero');
+		expect(cmsExports.Section.validChildren).toContain('PhotographySessionGrid');
+		expect(cmsExports.PhotographySessionGrid.validChildren).toEqual(['PhotographySessionCard']);
 	});
 
 	it('wraps renderable components that still render', () => {
