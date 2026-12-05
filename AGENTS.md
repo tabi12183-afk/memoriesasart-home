@@ -63,6 +63,8 @@ If the user skipped the prompts to add .env variables during `stormy init`, they
 
 The starter uses Stormy-hosted media. Uploads use `/api/media/upload` for small signed-in control requests and transfer bytes directly to storage. Upload availability follows the site's plan and permissions. For AI uploads, use the connected MCP's storage check, prepare, complete, and cancel tools; transferring a local file also requires a file-transfer tool.
 
+Keep unused portfolio photographs in `media/portfolio/`, outside both apps’ public folders. Before using one on the live site, check the site's Stormy media library for a matching upload. If needed, upload the original to Stormy managed storage, then use the returned CDN URL in every placement, including slideshows. For CMS image fields, also save the media ID and preserve the alt text for that placement. Favicons, interface icons, and fonts can stay local.
+
 The boilerplate is scaffolded once, so do not add legacy-provider detection or migration logic. Preserve compatibility in the hosted API and published libraries. Customer-owned S3 integrations are documented at [Media storage](https://docs.stormycms.com/media#keep-your-own-s3-compatible-storage) and can be added as a project customization.
 
 ## Rules for Components
